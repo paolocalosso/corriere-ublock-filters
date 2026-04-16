@@ -1,0 +1,41 @@
+[Adblock Plus 2.0]
+! Title: Corriere della Sera - Ad Filters
+! Description: Blocca banner pubblicitari e slot adv sul sito corriere.it
+! Homepage: https://github.com/paolocalosso/corriere-filters
+! Version: 1.0.0
+! Last modified: 2026-04-16
+! License: MIT
+! Expires: 7 days (update frequency)
+!
+! ============================================================
+! BLOCCO RETE — impedisce la creazione degli slot a monte
+! ============================================================
+||components2.corriereobjects.it/rcs_cor_adv-injector/^
+||adv.rcs.it^
+||adv.corriereobjects.it^$domain=corriere.it
+
+! ============================================================
+! CARD PUBBLICITARIE — tutte, qualunque posizione
+! ============================================================
+www.corriere.it##div.card--adv
+www.corriere.it##div.card--adv.card
+www.corriere.it##div.is--sticky.card--adv
+www.corriere.it##div.is--sticky.card--adv.card
+
+! ============================================================
+! SECTION WRAPPER — collassa il contenitore vuoto residuo
+! ============================================================
+www.corriere.it##section.media-group:has(> .media-group > div.card--adv)
+www.corriere.it##section.media-group:has(> div.card--adv)
+
+! ============================================================
+! TICKER PLACEHOLDER
+! ============================================================
+www.corriere.it###rcsad_Ticker > .card--placeholder.card
+
+! ============================================================
+! SLOT GPT / RCSAD generici (fallback)
+! ============================================================
+www.corriere.it##[id^="rcsad_"]
+www.corriere.it##[id^="div-gpt-ad"]
+www.corriere.it##[adv-supplier]
